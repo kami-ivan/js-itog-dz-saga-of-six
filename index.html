@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ee">
+  <title>Сага о шести</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/arena.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <h1>Сага о шести</h1>
+      <p id="status" class="status">Дружина готова к битве</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel left">
+        <h2>Дружина</h2>
+        <div class="table-wrap">
+          <table class="druzhina">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Жизнь</th>
+                <th>Мана</th>
+                <th>Позиция</th>
+                <th>Оружие</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="roster-body"></tbody>
+          </table>
+        </div>
+        <div class="commands">
+          <button id="new-battle" type="button" class="primary">Новая битва</button>
+          <button id="step" type="button">Следующий ход</button>
+          <button id="auto" type="button">Авто</button>
+          <button id="show-all" type="button">Показать всё</button>
+        </div>
+      </section>
+
+      <section class="panel right">
+        <h2>Хроника боя</h2>
+        <pre id="journal" class="journal"></pre>
+      </section>
+    </div>
+
+    <section class="panel scene-panel">
+      <h2>Поле боя</h2>
+      <canvas id="scene" width="640" height="176" aria-label="Бойцы на линии"></canvas>
+    </section>
+
+    <section class="panel">
+      <h2>Оружие и урон</h2>
+      <div class="table-wrap">
+        <table class="weapons">
+          <thead>
+            <tr>
+              <th>Оружие</th>
+              <th>Урон</th>
+              <th>Прочность</th>
+              <th>Дальность</th>
+            </tr>
+          </thead>
+          <tbody id="weapon-body"></tbody>
+        </table>
+      </div>
+      <p class="hint">В таблице дружины урон показан текущий, с учётом износа. Ниже 30% прочности он вдвое меньше, при нуле оружие ломается и даёт 0.</p>
+    </section>
+  </main>
+</body>
+</html>
